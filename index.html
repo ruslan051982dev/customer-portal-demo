@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кабинет покупателя — Заявка №853933</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <span class="demo-label">Демо-режим прототипа • Переключите этап обработки заявки:</span>
+      <div class="demo-buttons" id="stageButtons">
+        <button type="button" class="demo-btn" data-stage="received">1. Заявка принята</button>
+        <button type="button" class="demo-btn active" data-stage="matching">2. Идёт подбор (9 из 10)</button>
+        <button type="button" class="demo-btn" data-stage="ready">3. Счёт готов к оплате</button>
+        <button type="button" class="demo-btn" data-stage="paid">4. Оплачено / В отгрузке</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="breadcrumbs">Кабинет покупателя / Мои заявки / <strong>Заявка №853933</strong></div>
+
+    <header class="page-header">
+      <div>
+        <h1>Заявка №853933</h1>
+        <div class="training-badge">Вымышленные учебные реквизиты. Не для реальных платежей.</div>
+      </div>
+      <div class="status-pills">
+        <div class="pill">
+          <span class="pill-label">Обработка заявки</span>
+          <span class="pill-value info" id="procStatusBadge">Подбор позиций (9 из 10)</span>
+        </div>
+        <div class="pill">
+          <span class="pill-label">Статус оплаты</span>
+          <span class="pill-value danger" id="payStatusBadge">Не оплачено</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid-top">
+      <div class="card">
+        <h2>Что сейчас происходит с заявкой</h2>
+        <p class="status-desc" id="statusDescription">
+          Менеджер обработал 9 из 10 позиций вашей заявки и подобрал аналоги из наличия поставщиков. Позиция №10 («Тройник DN160/110 45°») ещё находится в работе у отдела снабжения.
+        </p>
+        <div class="next-step-box">
+          <div class="next-step-title">Что делать дальше</div>
+          <div id="nextStepText">
+            Вы можете ознакомиться с подобранными товарами и скачать предварительный счёт. Дождитесь завершения подбора 10-й позиции, если хотите оплатить всю заявку одним платежом.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pill-label" id="totalLabel">Предварительный итог по подобранным позициям</div>
+        <div class="total-amount" id="totalAmount">131 786,00 ₽</div>
+        <div class="vat-note">Отдельное начисление НДС не предусмотрено • Счёт № <strong>DEMO-853933</strong></div>
+
+        <div class="prelim-alert" id="prelimAlert">
+          <strong>Почему итог может измениться:</strong> в сумму включены только 9 подобранных позиций. После подбора позиции №10 («Тройник DN160/110 45°», 4 шт.) итоговая сумма увеличится на её стоимость.
+        </div>
+
+        <div class="actions">
+          <a href="./invoice-demo.pdf" download="invoice-demo.pdf" class="btn btn-primary" id="downloadInvoiceBtn">
+            Скачать PDF-счёт (DEMO-853933)
+          </a>
+          <a href="./invoice-demo.pdf" target="_blank" rel="noopener" class="btn btn-secondary" id="openInvoiceBtn">
+            Открыть в новой вкладке
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Реквизиты плательщика</h2>
+      <dl class="requisites-grid">
+        <div class="req-item">
+          <dt>Организация</dt>
+          <dd>ООО Учебный покупатель</dd>
+        </div>
+        <div class="req-item">
+          <dt>ИНН / КПП</dt>
+          <dd>0000000000 / 000000000</dd>
+        </div>
+        <div class="req-item">
+          <dt>Адрес</dt>
+          <dd>Учебный адрес, дом 0</dd>
+        </div>
+        <div class="req-item">
+          <dt>Email для документов</dt>
+          <dd>buyer@example.com</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="table-header-bar">
+        <div>
+          <h2 style="margin-bottom: 4px;">Состав заявки и подобранные товары</h2>
+          <div class="vat-note" style="margin-bottom: 0;" id="itemsSummaryText">
+            Подобрано 9 из 10 позиций • 1 позиция ожидает предложения поставщика
+          </div>
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+          <button type="button" class="filter-btn active" data-filter="all">Все (10)</button>
+          <button type="button" class="filter-btn" data-filter="matched">Подобранные (9)</button>
+          <button type="button" class="filter-btn" data-filter="pending">Ожидают подбора (1)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 44px;">№</th>
+              <th>Позиция в вашей заявке → Предложение поставщика</th>
+              <th class="num-col">Кол-во</th>
+              <th class="num-col">Цена за ед.</th>
+              <th class="num-col">Сумма</th>
+              <th>Срок отгрузки и статус</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="footerSummaryLabel">Итого по 9 подобранным позициям (без позиции №10):</span>
+        <span style="font-size: 18px;" id="footerTotalAmount">131 786,00 ₽ (предварительно)</span>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Учебный прототип кабинета покупателя • Все реквизиты и документы вымышлены и не предназначены для реальных платежей.
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
